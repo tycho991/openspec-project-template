@@ -135,6 +135,7 @@ The team members are ordinary Claude Code sessions in the project and see the
 same `/opsx:` commands. `pj team` limits them to the project folder: it turns
 on Claude Code's Bash sandbox and blocks reads and writes outside the folder
 in `.claude/settings.local.json`, which is why that file must stay git-ignored.
+`gh` keeps your GitHub login (it runs outside the sandbox; each call asks).
 Those limits apply to your own Claude Code sessions in the project as well.
 `pj team down` stops the team. Setup and rules: the "openrig" section in
 [ansible-terminal's docs/dev-tools.md](https://github.com/tycho991/ansible-terminal/blob/main/docs/dev-tools.md#openrig).
