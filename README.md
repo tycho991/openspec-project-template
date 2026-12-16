@@ -14,7 +14,7 @@ Claude Code; Anthropic has not approved that route publicly. The machine side
 | File | Purpose |
 |---|---|
 | `.mise.toml` | Node and OpenSpec pinned exactly, telemetry off, tasks `openspec-profile` and `openspec-sync` |
-| `.gitignore` | keeps `.claude/settings.local.json` (personal approvals) and openrig's `.openrig/` local |
+| `.gitignore` | keeps `.claude/settings.local.json` (personal approvals, and the sandbox `pj team` turns on) and openrig's `.openrig/` local |
 | `renovate.json` | updates by PR, 7-day minimum age, Node majors only after approval |
 | `.github/workflows/openspec-drift.yml` | checks that the committed skills and commands match the pinned version exactly |
 
@@ -94,8 +94,9 @@ git commit -m "Update OpenSpec skills"
 ```
 
 Only then does the drift check turn green. The explicit paths keep files from
-other tools out of the commit, such as the skills and `CLAUDE.md` guidance an
-[openrig](https://github.com/mvschwarz/openrig) team puts into the project.
+other tools out of the commit, such as the skills, `.mcp.json` and `CLAUDE.md`
+guidance an [openrig](https://github.com/mvschwarz/openrig) team puts into the
+project.
 The quotes matter: git expands `openspec-*` itself and so also stages skills
 that the new version removed. In a project without `.opencode/`, leave that
 path out, otherwise git stops with "pathspec did not match". For several projects at once, use
@@ -126,8 +127,15 @@ In OpenCode the commands are `/opsx-propose`, `/opsx-apply` and
 `.opencode/commands/` and depend on the pinned OpenSpec version.
 
 With an [openrig](https://github.com/mvschwarz/openrig) team, step 3 can go to
-the team instead:
-`rig send dev-build@starter 'Implement openspec/changes/<name> with /opsx:apply, then have dev-review check it.'`
+the team instead. `pj team` in the project folder starts two Claude Code
+sessions for this project only, `dev-build@<project>` and
+`dev-review@<project>`, then:
+`rig send dev-build@<project> 'Implement openspec/changes/<name> with /opsx:apply, then have dev-review check it.'`
 The team members are ordinary Claude Code sessions in the project and see the
-same `/opsx:` commands. Setup and rules: the "openrig" section in
+same `/opsx:` commands. `pj team` limits them to the project folder: it turns
+on Claude Code's Bash sandbox and blocks reads and writes outside the folder
+in `.claude/settings.local.json`, which is why that file must stay git-ignored.
+`gh` keeps your GitHub login (it runs outside the sandbox; each call asks).
+Those limits apply to your own Claude Code sessions in the project as well.
+`pj team down` stops the team. Setup and rules: the "openrig" section in
 [ansible-terminal's docs/dev-tools.md](https://github.com/tycho991/ansible-terminal/blob/main/docs/dev-tools.md#openrig).
