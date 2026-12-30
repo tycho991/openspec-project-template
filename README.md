@@ -94,8 +94,7 @@ git commit -m "Update OpenSpec skills"
 ```
 
 Only then does the drift check turn green. The explicit paths keep files from
-other tools out of the commit, such as the skills and `CLAUDE.md` guidance an
-[openrig](https://github.com/mvschwarz/openrig) team puts into the project.
+other tools out of the commit.
 The quotes matter: git expands `openspec-*` itself and so also stages skills
 that the new version removed. In a project without `.opencode/`, leave that
 path out, otherwise git stops with "pathspec did not match". For several projects at once, use
@@ -126,8 +125,16 @@ In OpenCode the commands are `/opsx-propose`, `/opsx-apply` and
 `.opencode/commands/` and depend on the pinned OpenSpec version.
 
 With an [openrig](https://github.com/mvschwarz/openrig) team, step 3 can go to
-the team instead:
-`rig send dev-build@starter 'Implement openspec/changes/<name> with /opsx:apply, then have dev-review check it.'`
-The team members are ordinary Claude Code sessions in the project and see the
-same `/opsx:` commands. Setup and rules: the "openrig" section in
-[ansible-terminal's docs/dev-tools.md](https://github.com/tycho991/ansible-terminal/blob/main/docs/dev-tools.md#openrig).
+the team instead. Commit the proposal, then in the project folder:
+
+```bash
+pj team                # start the team in its own container
+pj team send 'Implement openspec/changes/<name> with /opsx:apply, commit, then have dev-review check it.'
+pj team pull           # fetch its commits as team/<branch>
+```
+
+The team is two Claude Code sessions that see the same `/opsx:` commands. It
+works on its own copy of the repository and can reach neither your files nor
+your home network; only commits go in and out. In private repositories it works
+without permission prompts, so review the diff before you merge. Setup and
+limits: [roles/pj_team in ansible-terminal](https://github.com/tycho991/ansible-terminal/blob/main/roles/pj_team/README.md).
